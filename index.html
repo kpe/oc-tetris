@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>TETRA — Arcade Tetris</title>
+    <meta
+      name="description"
+      content="Neon arcade Tetris with SRS wall kicks, 7-bag randomizer, hold, ghost piece, combos and retro sound. Installable and playable offline."
+    />
+    <meta name="theme-color" content="#0d1424" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="drifters" id="drifters" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <h1 class="logo" aria-label="TETRA">
+        <span>T</span><span>E</span><span>T</span><span>R</span><span>A</span>
+      </h1>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="soundBtn" aria-label="Toggle sound">SND·ON</button>
+        <button class="btn btn-sm" id="installBtn" hidden>INSTALL</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <aside class="panel">
+        <section class="widget">
+          <h2 class="widget-title">Hold</h2>
+          <canvas id="holdCanvas"></canvas>
+        </section>
+        <section class="widget">
+          <h2 class="widget-title">Score</h2>
+          <div class="score-value" id="score">0000000</div>
+        </section>
+        <section class="widget">
+          <h2 class="widget-title">Stats</h2>
+          <div class="stat"><span>Level</span><b id="level">1</b></div>
+          <div class="stat"><span>Lines</span><b id="lines">0</b></div>
+          <div class="stat"><span>Time</span><b id="time">0:00</b></div>
+          <div class="stat"><span>Pieces</span><b id="pieces">0</b></div>
+        </section>
+      </aside>
+
+      <div class="screen-wrap">
+        <div class="screen" id="screen">
+          <canvas id="boardCanvas"></canvas>
+          <div class="scanlines" aria-hidden="true"></div>
+          <div class="popups" id="popups" aria-hidden="true"></div>
+          <div class="overlay" id="overlay">
+            <div class="overlay-inner">
+              <h2 class="overlay-title" id="overlayTitle">TETRA</h2>
+              <p class="overlay-sub" id="overlaySub"></p>
+              <button class="btn" id="overlayBtn">START GAME</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <section class="widget">
+          <h2 class="widget-title">Next</h2>
+          <canvas id="nextCanvas"></canvas>
+        </section>
+        <section class="widget">
+          <h2 class="widget-title">Best</h2>
+          <div class="best-value" id="best">0000000</div>
+        </section>
+      </aside>
+    </main>
+
+    <div class="touch" aria-hidden="true">
+      <div class="touch-pad">
+        <button data-act="left" aria-label="Move left">&#9664;</button>
+        <button data-act="down" aria-label="Soft drop">&#9660;</button>
+        <button data-act="right" aria-label="Move right">&#9654;</button>
+      </div>
+      <div class="touch-pad touch-pad-right">
+        <button data-act="rotateL" class="act" aria-label="Rotate counter-clockwise">&#8634;</button>
+        <button data-act="hardDrop" class="act act-drop" aria-label="Hard drop">&#10515;</button>
+        <button data-act="rotateR" class="act" aria-label="Rotate clockwise">&#8635;</button>
+        <button data-act="hold" class="act act-hold" aria-label="Hold piece">HOLD</button>
+      </div>
+    </div>
+
+    <footer class="hints">
+      <span><kbd>&larr;</kbd><kbd>&rarr;</kbd> move</span>
+      <span><kbd>&darr;</kbd> soft drop</span>
+      <span><kbd>SPACE</kbd> hard drop</span>
+      <span><kbd>&uarr;</kbd>/<kbd>Z</kbd> rotate</span>
+      <span><kbd>C</kbd> hold</span>
+      <span><kbd>P</kbd> pause</span>
+      <span><kbd>R</kbd> restart</span>
+      <span><kbd>M</kbd> sound</span>
+    </footer>
+
+    <div class="toast" id="toast" role="status">
+      <span id="toastMsg"></span>
+      <button class="toast-btn" id="toastBtn" hidden></button>
+    </div>
+
+    <noscript>TETRA needs JavaScript to run.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
